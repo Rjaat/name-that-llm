@@ -46,5 +46,5 @@ On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a noteb
 - The local test file contains only three example rows; Kaggle reruns the submitted notebook against the hidden test set.
 - Published offline notebook: [Name That LLM — Character TF-IDF Baseline](https://www.kaggle.com/code/meraaz/name-that-llm-character-tf-idf-baseline), version 3.
 - Competition submission `59824145` completed with a **0.298 public leaderboard score**. The private score remains hidden. Four daily submissions remained after submission.
-- Improved notebook version 4 was submitted as `59824898`; hidden rerun pending. Three daily submissions remained after submission.
+- Improved notebook version 4 submission `59824898` scored **0.326 public**, a `+0.028` improvement over the first submission. The private score remains hidden. Three daily submissions remained after submission.
 

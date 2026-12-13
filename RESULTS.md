@@ -28,4 +28,8 @@ Kaggle submission `59824145` used the promoted character-only `C=0.25` pipeline 
 
 The style block measures normalized length, word length, lexical diversity, sentence length, casing, digits, punctuation, lightweight markdown markers, and first-person pronoun rates. An initial unnormalized attempt was stopped after a solver convergence warning and is not treated as a result. The normalized version converged without warnings and scored **0.324087 ± 0.012725**.
 
-Kaggle notebook version 4 completed successfully and was submitted as reference `59824898`. Its hidden rerun is pending.
+Kaggle notebook version 4 completed successfully. Submission `59824898` scored **0.326 public**, a `+0.028` gain over submission `59824145` (`0.298`).
+
+## Validation caveat discovered after submission 2
+
+Public competition research reports that hidden prompts have roughly two passages each, while official training prompts contain all 18 labels. Full-group prompt CV may therefore be a weak model-selection proxy. Before training larger models, add a fixed `k=2` prompt-subsampled validation view and report both metrics. This claim comes from public artifacts and must be independently reproduced in this repository before it drives a submission.
