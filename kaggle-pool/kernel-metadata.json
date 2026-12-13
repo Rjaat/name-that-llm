@@ -1,0 +1,13 @@
+{
+  "id": "meraaz/name-that-llm-public-pool",
+  "title": "Name That LLM Public Pool",
+  "code_file": "public-pool.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": ["name-that-llm"],
+  "dataset_sources": ["crtproduction/name-that-llm-open-pool"],
+  "kernel_sources": []
+}

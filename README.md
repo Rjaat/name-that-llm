@@ -37,6 +37,14 @@ On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a noteb
 
 ## Status
 
+The [public-pool notebook](https://www.kaggle.com/code/meraaz/name-that-llm-public-pool) fits the character-and-style model on the official training set plus 4,280 filtered public passages. It runs on CPU with internet disabled and verifies the attached pool against the checksum from the local experiment. The training-pool method and measurements are in [RESULTS.md](RESULTS.md).
+
+Build the notebook with:
+
+```bash
+python build_encoder_notebook.py --pool-submission kaggle-pool/public-pool.ipynb
+```
+
 - Competition requirements audited on 2026-12-13.
 - Baseline implementation and synthetic end-to-end test complete.
 - Kaggle authentication, rule acceptance, and official data access verified.

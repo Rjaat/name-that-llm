@@ -8,4 +8,5 @@ outputs/
 .jupyter-config/
 .jupyter-data/
 kaggle-encoder/encoder.ipynb
+kaggle-pool/public-pool.ipynb
 
