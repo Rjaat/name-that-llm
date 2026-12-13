@@ -14,7 +14,7 @@ CPU-only baseline for Kaggle's [Name That LLM](https://www.kaggle.com/competitio
 
 ## Approach
 
-`run_baseline.py` uses character TF-IDF features with a class-balanced linear SVM. It reports prompt-grouped cross-validation, fits all training rows, validates every prediction, and writes the required Parquet file. It uses no external data, network access, or downloaded model weights.
+`run_baseline.py` combines character TF-IDF with 20 compact normalized stylometric measurements and a class-balanced linear SVM. It reports prompt-grouped cross-validation, fits all training rows, validates every prediction, and writes the required Parquet file. It uses no external data, network access, or downloaded model weights.
 
 This is deliberately a strong, auditable baseline—not a claimed winning system. The next experiments should measure stylometric features and public external data against the same fixed prompt-grouped folds.
 
@@ -42,6 +42,7 @@ On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a noteb
 - Kaggle authentication, rule acceptance, and official data access verified.
 - Initial word+character baseline: **0.302618** mean balanced accuracy.
 - Promoted character-only baseline (`C=0.25`): **0.308531** (`0.012909` standard deviation), an absolute improvement of **0.005913** on the same fixed folds.
+- Promoted character + style model (`C=0.25`): **0.324087** (`0.012725` standard deviation), an absolute improvement of **0.015556** over the submitted character-only model.
 - The local test file contains only three example rows; Kaggle reruns the submitted notebook against the hidden test set.
 - Published offline notebook: [Name That LLM — Character TF-IDF Baseline](https://www.kaggle.com/code/meraaz/name-that-llm-character-tf-idf-baseline), version 3.
 - Competition submission `59824145` completed with a **0.298 public leaderboard score**. The private score remains hidden. Four daily submissions remained after submission.

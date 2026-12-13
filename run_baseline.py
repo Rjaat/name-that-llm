@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import sparse
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import balanced_accuracy_score
 from sklearn.model_selection import StratifiedGroupKFold
@@ -25,7 +28,47 @@ LABELS = (
 )
 
 
-def features(variant: str = "char-only") -> FeatureUnion:
+class StylometricFeatures(BaseEstimator, TransformerMixin):
+    """Extract task-agnostic normalized writing-style measurements."""
+
+    def fit(self, x, y=None):
+        return self
+
+    def transform(self, x):
+        rows = []
+        for value in x:
+            text = str(value)
+            chars = max(len(text), 1)
+            words = re.findall(r"\b\w+\b", text, flags=re.UNICODE)
+            word_count = max(len(words), 1)
+            sentences = max(len(re.findall(r"[.!?]+(?:\s|$)", text)), 1)
+            alpha = max(sum(ch.isalpha() for ch in text), 1)
+            rows.append([
+                np.log1p(len(text)) / 10.0,
+                np.log1p(len(words)) / 8.0,
+                min(sum(len(word) for word in words) / word_count / 20.0, 1.0),
+                len({word.lower() for word in words}) / word_count,
+                min(word_count / sentences / 100.0, 1.0),
+                sum(ch.isupper() for ch in text) / alpha,
+                min(sum(ch.isdigit() for ch in text) / chars * 10.0, 1.0),
+                min(text.count(",") / chars * 100.0, 1.0),
+                min(text.count(";") / chars * 100.0, 1.0),
+                min(text.count(":") / chars * 100.0, 1.0),
+                min(text.count("-") / chars * 100.0, 1.0),
+                min((text.count("(") + text.count(")")) / chars * 100.0, 1.0),
+                min((text.count('"') + text.count("“") + text.count("”")) / chars * 100.0, 1.0),
+                min(text.count("'") / chars * 100.0, 1.0),
+                min(text.count("!") / chars * 100.0, 1.0),
+                min(text.count("?") / chars * 100.0, 1.0),
+                min(text.count("\n") / chars * 100.0, 1.0),
+                min((text.count("*") + text.count("#") + text.count("`")) / chars * 100.0, 1.0),
+                sum(word.lower() in {"i", "me", "my", "mine"} for word in words) / word_count,
+                sum(word.lower() in {"we", "us", "our", "ours"} for word in words) / word_count,
+            ])
+        return sparse.csr_matrix(np.asarray(rows, dtype=np.float64))
+
+
+def features(variant: str = "char-style") -> FeatureUnion:
     """Return complementary lexical and style-sensitive sparse features."""
     transformers = [
         ("word", TfidfVectorizer(
@@ -39,6 +82,8 @@ def features(variant: str = "char-only") -> FeatureUnion:
     ]
     if variant == "char-only":
         return FeatureUnion([transformers[1]])
+    if variant == "char-style":
+        return FeatureUnion([transformers[1], ("style", StylometricFeatures())])
     weights = {
         "balanced": {"word": 1.0, "char": 1.0},
         "char-heavy": {"word": 0.5, "char": 1.5},
@@ -68,7 +113,7 @@ def validate_frames(train: pd.DataFrame, test: pd.DataFrame) -> None:
 def grouped_cv(
     train: pd.DataFrame,
     folds: int = 5,
-    variant: str = "char-only",
+    variant: str = "char-style",
     c_value: float = 0.25,
 ) -> dict:
     """Measure generalization to unseen prompt groups."""
@@ -100,7 +145,7 @@ def grouped_cv(
 def fit_predict(
     train: pd.DataFrame,
     test: pd.DataFrame,
-    variant: str = "char-only",
+    variant: str = "char-style",
     c_value: float = 0.25,
 ) -> pd.DataFrame:
     vectorizer = features(variant)
@@ -146,8 +191,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--folds", type=int, default=5)
     parser.add_argument(
         "--variant",
-        choices=("balanced", "char-only", "char-heavy", "word-heavy"),
-        default="char-only",
+        choices=("balanced", "char-only", "char-style", "char-heavy", "word-heavy"),
+        default="char-style",
     )
     parser.add_argument("--c", type=float, default=0.25)
     parser.add_argument("--self-test", action="store_true")

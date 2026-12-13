@@ -12,13 +12,18 @@ All experiments use the same five `StratifiedGroupKFold` splits grouped by `prom
 | Character only | 0.50 | 0.307050 | 0.017727 | +0.004432 |
 | **Character only** | **0.25** | **0.308531** | **0.012909** | **+0.005913** |
 | Character only | 4.00 | 0.300013 | 0.013495 | -0.002605 |
+| **Character + normalized style** | **0.25** | **0.324087** | **0.012725** | **+0.021469** |
 
 ## Decision
 
-Promote character-only TF-IDF with `C=0.25`. It has the best mean and lower variance than the initial baseline. The gain is modest, so it should be treated as a stronger baseline rather than a competitive final model.
+The first sweep promoted character-only TF-IDF with `C=0.25`. The next controlled experiment added 20 normalized, task-agnostic stylometric features and raised grouped CV to **0.324087**, a material `+0.015556` over the submitted character-only model. Promote the combined character + style model for the second submission.
 
 Do not promote the word-heavy model. Do not interpret the three-row interactive test output as a leaderboard measurement; Kaggle generates the real submission only when it reruns the notebook on the hidden test set.
 
 ## Leaderboard check
 
 Kaggle submission `59824145` used the promoted character-only `C=0.25` pipeline and scored **0.298 public**. The gap from grouped CV is `-0.010531`, small enough to keep the grouped validation protocol. The private score is not available during the competition.
+
+## Stylometric experiment
+
+The style block measures normalized length, word length, lexical diversity, sentence length, casing, digits, punctuation, lightweight markdown markers, and first-person pronoun rates. An initial unnormalized attempt was stopped after a solver convergence warning and is not treated as a result. The normalized version converged without warnings and scored **0.324087 ± 0.012725**.
