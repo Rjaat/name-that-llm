@@ -1,5 +1,5 @@
 {
-  "id": "rjaat/name-that-llm-char-tfidf-baseline",
+  "id": "meraaz/name-that-llm-character-tf-idf-baseline",
   "title": "Name That LLM — Character TF-IDF Baseline",
   "code_file": "name-that-llm.ipynb",
   "language": "python",
