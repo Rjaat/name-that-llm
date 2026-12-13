@@ -1,0 +1,15 @@
+{
+  "id": "rjaat/name-that-llm-char-tfidf-baseline",
+  "title": "Name That LLM — Character TF-IDF Baseline",
+  "code_file": "name-that-llm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": []
+}
