@@ -1,0 +1,13 @@
+{
+  "id": "meraaz/name-that-llm-encoder-pilot",
+  "title": "Name That LLM Encoder Pilot",
+  "code_file": "encoder.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "competition_sources": ["name-that-llm"],
+  "dataset_sources": ["crtproduction/name-that-llm-open-pool"],
+  "kernel_sources": []
+}

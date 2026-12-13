@@ -7,4 +7,5 @@ outputs/
 .kaggle/
 .jupyter-config/
 .jupyter-data/
+kaggle-encoder/encoder.ipynb
 

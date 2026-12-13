@@ -110,11 +110,30 @@ def validate_frames(train: pd.DataFrame, test: pd.DataFrame) -> None:
         raise ValueError(f"unknown training labels: {unknown}")
 
 
+def prompt_pair_scores(train: pd.DataFrame, predictions: np.ndarray) -> list[float]:
+    """Score fixed two-passage draws across all out-of-fold prompts."""
+    ordered = train.reset_index(drop=True).sort_values(["prompt_id", "id"])
+    groups = list(ordered.groupby("prompt_id", sort=False).indices.values())
+    labels = train["model"].to_numpy()
+    scores = []
+    for seed in range(20261214, 20261224):
+        rng = np.random.default_rng(seed)
+        positions = np.concatenate([
+            rng.choice(group, size=min(2, len(group)), replace=False) for group in groups
+        ])
+        rows = ordered.index.to_numpy()[positions]
+        if set(labels[rows]) != set(labels):
+            raise ValueError("prompt-pair draw is missing one or more training classes")
+        scores.append(float(balanced_accuracy_score(labels[rows], predictions[rows])))
+    return scores
+
+
 def grouped_cv(
     train: pd.DataFrame,
     folds: int = 5,
     variant: str = "char-style",
     c_value: float = 0.25,
+    external: pd.DataFrame | None = None,
 ) -> dict:
     """Measure generalization to unseen prompt groups."""
     groups = train["prompt_id"].astype(str)
@@ -123,23 +142,32 @@ def grouped_cv(
         raise ValueError("at least two prompt groups are required for validation")
     splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=20261213)
     scores: list[float] = []
+    oof = np.empty(len(train), dtype=object)
     for fold, (fit_idx, val_idx) in enumerate(splitter.split(train["text"], train["model"], groups)):
+        fit = train.iloc[fit_idx]
+        if external is not None:
+            fit = pd.concat([fit, external], ignore_index=True)
         vectorizer = features(variant)
-        x_fit = vectorizer.fit_transform(train.iloc[fit_idx]["text"].astype(str))
+        x_fit = vectorizer.fit_transform(fit["text"].astype(str))
         x_val = vectorizer.transform(train.iloc[val_idx]["text"].astype(str))
         model = LinearSVC(C=c_value, class_weight="balanced")
-        model.fit(x_fit, train.iloc[fit_idx]["model"])
+        model.fit(x_fit, fit["model"])
         pred = model.predict(x_val)
+        oof[val_idx] = pred
         score = balanced_accuracy_score(train.iloc[val_idx]["model"], pred)
         scores.append(float(score))
         print(f"fold={fold} balanced_accuracy={score:.6f}")
-    return {
+    metrics = {
         "variant": variant,
         "c": c_value,
         "fold_scores": scores,
         "mean_balanced_accuracy": float(np.mean(scores)),
         "std": float(np.std(scores)),
     }
+    if groups.nunique() >= 100:
+        pairs = prompt_pair_scores(train, oof)
+        metrics.update(prompt_pair_scores=pairs, prompt_pair_mean=float(np.mean(pairs)))
+    return metrics
 
 
 def fit_predict(

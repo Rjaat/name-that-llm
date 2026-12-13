@@ -33,3 +33,21 @@ Kaggle notebook version 4 completed successfully. Submission `59824898` scored *
 ## Validation caveat discovered after submission 2
 
 Public competition research reports that hidden prompts have roughly two passages each, while official training prompts contain all 18 labels. Full-group prompt CV may therefore be a weak model-selection proxy. Before training larger models, add a fixed `k=2` prompt-subsampled validation view and report both metrics. This claim comes from public artifacts and must be independently reproduced in this repository before it drives a submission.
+
+## Public training pool pilot
+
+The existing five prompt-disjoint folds were preserved. The two-passage metric draws up to two out-of-fold predictions per prompt using ten fixed seeds, computes balanced accuracy across each combined draw, then averages the scores. This is a sensitivity check for sparse prompt coverage. Its correlation with the leaderboard remains unmeasured.
+
+| Training data | Five-fold balanced accuracy | Two-passage balanced accuracy |
+|---|---:|---:|
+| Official data only | 0.324087 | 0.330615 |
+| Official data + 4,280 public passages | 0.345951 | 0.342146 |
+
+The [Name That LLM Open Pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool) parquet contained 348,023 rows. The filter required a recorded route, an exact served-model suffix match, an explicit source license, and no flagged proxy, routing risk, or prompt overlap. It excluded normalized duplicates and passages sharing a 13-word sequence with any official training passage. These checks use the pool's provenance records and flag fields. They cannot establish the absence of semantic or hidden-test overlap. The fixed sample contains 250 rows for each of 17 labels and 30 for `qwen3.8-max`. Its input SHA-256 is `3e3dd359e8e85dfbe3376550736d950155ca8b8e7b460230d371ebe74c7dd47c`.
+
+```bash
+python run_pool_experiment.py --pool data/open-pool/ntl_open_pool.parquet --report outputs/pool-250.json
+python build_encoder_notebook.py kaggle-encoder/encoder.ipynb
+```
+
+The notebook generator requires `nbformat`. Kaggle supplies PyTorch and Transformers for the GPU pilot. The private [RoBERTa pilot](https://www.kaggle.com/code/meraaz/name-that-llm-encoder-pilot) downloads the [public backbone](https://huggingface.co/FacebookAI/roberta-base) during training and reports fold 0 metrics for the encoder and the submitted model. A competition notebook would need to attach the weights for offline execution.
