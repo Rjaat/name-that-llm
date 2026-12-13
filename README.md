@@ -1,0 +1,43 @@
+# Name That LLM — reproducible baseline
+
+CPU-only baseline for Kaggle's [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition.
+
+## Competition facts
+
+- Predict which of 18 frontier models generated each passage.
+- Training data: 2,699 passages across 150 prompts.
+- Hidden test prompts do not occur in training, so validation must split by `prompt_id`.
+- Metric: balanced accuracy (mean recall across the 18 labels).
+- Entry deadline: 2027-01-06 23:59 UTC; final deadline: 2027-01-13 23:59 UTC.
+- Kaggle notebook runtime: at most nine hours, with internet disabled.
+- Required output: `/kaggle/working/submission.parquet`, columns `id` and `model`.
+
+## Approach
+
+`run_baseline.py` combines complementary word and character TF-IDF features with a class-balanced linear SVM. It reports prompt-grouped cross-validation, fits all training rows, validates every prediction, and writes the required Parquet file. It uses no external data, network access, or downloaded model weights.
+
+This is deliberately a strong, auditable baseline—not a claimed winning system. The next experiments should measure stylometric features and public external data against the same fixed prompt-grouped folds.
+
+## Run locally
+
+Accept the competition rules and place `train.csv` and `test.csv` under `data/`, then:
+
+```bash
+python -m pip install -r requirements.txt
+python run_baseline.py --data-dir data --output-dir outputs/baseline
+```
+
+For a fast schema/output check without competition data:
+
+```bash
+python run_baseline.py --self-test --output-dir outputs/self-test
+```
+
+On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a notebook cell. It automatically reads `/kaggle/input/competitions/name-that-llm` when that path exists and writes to `/kaggle/working` by default.
+
+## Status
+
+- Competition requirements audited on 2026-12-13.
+- Baseline implementation and synthetic end-to-end test complete.
+- Official-data validation and Kaggle submission remain blocked until the account accepts the rules and Kaggle data access is available.
+
