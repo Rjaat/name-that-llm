@@ -18,3 +18,7 @@ All experiments use the same five `StratifiedGroupKFold` splits grouped by `prom
 Promote character-only TF-IDF with `C=0.25`. It has the best mean and lower variance than the initial baseline. The gain is modest, so it should be treated as a stronger baseline rather than a competitive final model.
 
 Do not promote the word-heavy model. Do not interpret the three-row interactive test output as a leaderboard measurement; Kaggle generates the real submission only when it reruns the notebook on the hidden test set.
+
+## Leaderboard check
+
+Kaggle submission `59824145` used the promoted character-only `C=0.25` pipeline and scored **0.298 public**. The gap from grouped CV is `-0.010531`, small enough to keep the grouped validation protocol. The private score is not available during the competition.

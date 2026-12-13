@@ -44,5 +44,5 @@ On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a noteb
 - Promoted character-only baseline (`C=0.25`): **0.308531** (`0.012909` standard deviation), an absolute improvement of **0.005913** on the same fixed folds.
 - The local test file contains only three example rows; Kaggle reruns the submitted notebook against the hidden test set.
 - Published offline notebook: [Name That LLM — Character TF-IDF Baseline](https://www.kaggle.com/code/meraaz/name-that-llm-character-tf-idf-baseline), version 3.
-- Competition submission `59824145` accepted on 2026-12-14 and pending the hidden rerun. Four daily submissions remained after submission.
+- Competition submission `59824145` completed with a **0.298 public leaderboard score**. The private score remains hidden. Four daily submissions remained after submission.
 

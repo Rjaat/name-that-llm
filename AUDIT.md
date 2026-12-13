@@ -44,7 +44,7 @@ Kaggle authentication and competition access were verified on 2026-12-13. The fi
 
 The run wrote a valid three-row `submission.parquet` for the interactive test stub. Kaggle must rerun the notebook against the approximately 4,000-row hidden test set for a leaderboard score.
 
-Notebook version 3 completed successfully on Kaggle after two documented environment fixes: adding a Python kernelspec and ignoring Jupyter's injected CLI arguments. It was submitted to the code competition as reference `59824145`; the hidden rerun is pending.
+Notebook version 3 completed successfully on Kaggle after two documented environment fixes: adding a Python kernelspec and ignoring Jupyter's injected CLI arguments. Competition submission `59824145` completed with a **0.298 public score**; the private score remains hidden.
 
 ## Next experiment
 
