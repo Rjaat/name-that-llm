@@ -139,7 +139,7 @@ def synthetic_data() -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(rows), test
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
@@ -151,7 +151,7 @@ def main() -> None:
     )
     parser.add_argument("--c", type=float, default=0.25)
     parser.add_argument("--self-test", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     kaggle_data = Path("/kaggle/input/competitions/name-that-llm")
     data_dir = args.data_dir or (kaggle_data if kaggle_data.exists() else Path("data"))
@@ -175,5 +175,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # Notebook kernels inject their own command-line flags. Kaggle is detected
+    # by its fixed mount point, while normal CLI execution stays strict.
+    main([] if Path("/kaggle").exists() else None)
 
