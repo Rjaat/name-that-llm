@@ -44,6 +44,8 @@ Kaggle authentication and competition access were verified on 2026-12-13. The fi
 
 The run wrote a valid three-row `submission.parquet` for the interactive test stub. Kaggle must rerun the notebook against the approximately 4,000-row hidden test set for a leaderboard score.
 
+Notebook version 3 completed successfully on Kaggle after two documented environment fixes: adding a Python kernelspec and ignoring Jupyter's injected CLI arguments. It was submitted to the code competition as reference `59824145`; the hidden rerun is pending.
+
 ## Next experiment
 
 The controlled feature and regularization sweep is recorded in [RESULTS.md](RESULTS.md). Character-only TF-IDF with `C=0.25` is the promoted baseline. Keep the grouped folds and submission checks fixed before adding stylometric features, external data, or a larger pretrained encoder.

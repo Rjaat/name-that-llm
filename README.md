@@ -42,5 +42,7 @@ On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a noteb
 - Kaggle authentication, rule acceptance, and official data access verified.
 - Initial word+character baseline: **0.302618** mean balanced accuracy.
 - Promoted character-only baseline (`C=0.25`): **0.308531** (`0.012909` standard deviation), an absolute improvement of **0.005913** on the same fixed folds.
-- The local test file contains only three example rows; Kaggle reruns the submitted notebook against the hidden test set. Notebook publication and submission remain.
+- The local test file contains only three example rows; Kaggle reruns the submitted notebook against the hidden test set.
+- Published offline notebook: [Name That LLM — Character TF-IDF Baseline](https://www.kaggle.com/code/meraaz/name-that-llm-character-tf-idf-baseline), version 3.
+- Competition submission `59824145` accepted on 2026-12-14 and pending the hidden rerun. Four daily submissions remained after submission.
 
