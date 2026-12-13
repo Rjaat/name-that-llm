@@ -56,4 +56,4 @@ Kaggle notebook version 1 completed on 540 held-out passages. RoBERTa scored **0
 
 ## Public-pool Kaggle submission
 
-The [offline CPU notebook](https://www.kaggle.com/code/meraaz/name-that-llm-public-pool) completed with the same public-pool checksum and sample counts as the local experiment. The exported Parquet passed schema, ID coverage, and label checks on the three Kaggle preview rows. Notebook version 1 was accepted as submission `59826061`. The hidden rerun was pending at submission time.
+The [offline CPU notebook](https://www.kaggle.com/code/meraaz/name-that-llm-public-pool) completed with the same public-pool checksum and sample counts as the local experiment. The exported Parquet passed schema, ID coverage, and label checks on the three Kaggle preview rows. Notebook version 1 scored **0.350** on the public leaderboard as submission `59826061`, up **0.024** from the official-data-only character-and-style submission. The private score remains hidden.
