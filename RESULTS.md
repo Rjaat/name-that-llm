@@ -51,3 +51,5 @@ python build_encoder_notebook.py kaggle-encoder/encoder.ipynb
 ```
 
 The notebook generator requires `nbformat`. Kaggle supplies PyTorch and Transformers for the GPU pilot. The private [RoBERTa pilot](https://www.kaggle.com/code/meraaz/name-that-llm-encoder-pilot) downloads the [public backbone](https://huggingface.co/FacebookAI/roberta-base) during training and reports fold 0 metrics for the encoder and the submitted model. A competition notebook would need to attach the weights for offline execution.
+
+Kaggle notebook version 1 completed on 540 held-out passages. RoBERTa scored **0.261111** balanced accuracy after one epoch on the public pool sample and one epoch on official training rows. The character-and-style control scored **0.344444** on the same Kaggle fold. Its value differs from local fold 0, so compare the two Kaggle values directly. This pilot configuration was dropped. The public-pool augmentation remains the best five-fold result from this round.
