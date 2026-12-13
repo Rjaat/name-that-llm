@@ -33,6 +33,13 @@ class BaselineTest(unittest.TestCase):
             restored = pd.read_parquet(path)
         pd.testing.assert_frame_equal(submission, restored)
 
+    def test_all_feature_variants(self):
+        train, test = baseline.synthetic_data()
+        for variant in ("balanced", "char-only", "char-heavy", "word-heavy"):
+            with self.subTest(variant=variant):
+                submission = baseline.fit_predict(train, test, variant)
+                baseline.validate_submission(submission, test)
+
 
 if __name__ == "__main__":
     unittest.main()

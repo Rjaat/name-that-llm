@@ -1,0 +1,20 @@
+# Experiment results
+
+All experiments use the same five `StratifiedGroupKFold` splits grouped by `prompt_id`, random seed `20261213`, and balanced accuracy. The test file is not used for model selection.
+
+| Variant | LinearSVC C | Mean | Std | Delta vs initial |
+|---|---:|---:|---:|---:|
+| Word + character, equal weight | 2.00 | 0.302618 | 0.013801 | — |
+| Character only | 2.00 | 0.304087 | 0.013765 | +0.001469 |
+| Character-heavy (0.5 / 1.5) | 2.00 | 0.303346 | 0.013000 | +0.000728 |
+| Word-heavy (1.5 / 0.5) | 2.00 | 0.265939 | 0.013777 | -0.036679 |
+| Character only | 1.00 | 0.304087 | 0.015583 | +0.001469 |
+| Character only | 0.50 | 0.307050 | 0.017727 | +0.004432 |
+| **Character only** | **0.25** | **0.308531** | **0.012909** | **+0.005913** |
+| Character only | 4.00 | 0.300013 | 0.013495 | -0.002605 |
+
+## Decision
+
+Promote character-only TF-IDF with `C=0.25`. It has the best mean and lower variance than the initial baseline. The gain is modest, so it should be treated as a stronger baseline rather than a competitive final model.
+
+Do not promote the word-heavy model. Do not interpret the three-row interactive test output as a leaderboard measurement; Kaggle generates the real submission only when it reruns the notebook on the hidden test set.

@@ -14,7 +14,7 @@ CPU-only baseline for Kaggle's [Name That LLM](https://www.kaggle.com/competitio
 
 ## Approach
 
-`run_baseline.py` combines complementary word and character TF-IDF features with a class-balanced linear SVM. It reports prompt-grouped cross-validation, fits all training rows, validates every prediction, and writes the required Parquet file. It uses no external data, network access, or downloaded model weights.
+`run_baseline.py` uses character TF-IDF features with a class-balanced linear SVM. It reports prompt-grouped cross-validation, fits all training rows, validates every prediction, and writes the required Parquet file. It uses no external data, network access, or downloaded model weights.
 
 This is deliberately a strong, auditable baseline—not a claimed winning system. The next experiments should measure stylometric features and public external data against the same fixed prompt-grouped folds.
 
@@ -40,6 +40,7 @@ On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a noteb
 - Competition requirements audited on 2026-12-13.
 - Baseline implementation and synthetic end-to-end test complete.
 - Kaggle authentication, rule acceptance, and official data access verified.
-- Official five-fold prompt-grouped CV: **0.302618 mean balanced accuracy** (`0.013801` standard deviation).
+- Initial word+character baseline: **0.302618** mean balanced accuracy.
+- Promoted character-only baseline (`C=0.25`): **0.308531** (`0.012909` standard deviation), an absolute improvement of **0.005913** on the same fixed folds.
 - The local test file contains only three example rows; Kaggle reruns the submitted notebook against the hidden test set. Notebook publication and submission remain.
 

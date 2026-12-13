@@ -46,5 +46,5 @@ The run wrote a valid three-row `submission.parquet` for the interactive test st
 
 ## Next experiment
 
-Keep the grouped folds and submission checks fixed. Measure character-only and weighted character/word variants before adding external data or a larger pretrained encoder. Record every experiment, including regressions.
+The controlled feature and regularization sweep is recorded in [RESULTS.md](RESULTS.md). Character-only TF-IDF with `C=0.25` is the promoted baseline. Keep the grouped folds and submission checks fixed before adding stylometric features, external data, or a larger pretrained encoder.
 

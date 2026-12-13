@@ -25,9 +25,9 @@ LABELS = (
 )
 
 
-def features() -> FeatureUnion:
+def features(variant: str = "char-only") -> FeatureUnion:
     """Return complementary lexical and style-sensitive sparse features."""
-    return FeatureUnion([
+    transformers = [
         ("word", TfidfVectorizer(
             analyzer="word", ngram_range=(1, 2), min_df=2, max_df=0.995,
             sublinear_tf=True, strip_accents="unicode", max_features=120_000,
@@ -36,7 +36,17 @@ def features() -> FeatureUnion:
             analyzer="char", ngram_range=(3, 5), min_df=2, max_df=0.995,
             sublinear_tf=True, max_features=180_000,
         )),
-    ])
+    ]
+    if variant == "char-only":
+        return FeatureUnion([transformers[1]])
+    weights = {
+        "balanced": {"word": 1.0, "char": 1.0},
+        "char-heavy": {"word": 0.5, "char": 1.5},
+        "word-heavy": {"word": 1.5, "char": 0.5},
+    }
+    if variant not in weights:
+        raise ValueError(f"unknown feature variant: {variant}")
+    return FeatureUnion(transformers, transformer_weights=weights[variant])
 
 
 def validate_frames(train: pd.DataFrame, test: pd.DataFrame) -> None:
@@ -55,7 +65,12 @@ def validate_frames(train: pd.DataFrame, test: pd.DataFrame) -> None:
         raise ValueError(f"unknown training labels: {unknown}")
 
 
-def grouped_cv(train: pd.DataFrame, folds: int = 5) -> dict:
+def grouped_cv(
+    train: pd.DataFrame,
+    folds: int = 5,
+    variant: str = "char-only",
+    c_value: float = 0.25,
+) -> dict:
     """Measure generalization to unseen prompt groups."""
     groups = train["prompt_id"].astype(str)
     n_splits = min(folds, groups.nunique())
@@ -64,23 +79,34 @@ def grouped_cv(train: pd.DataFrame, folds: int = 5) -> dict:
     splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=20261213)
     scores: list[float] = []
     for fold, (fit_idx, val_idx) in enumerate(splitter.split(train["text"], train["model"], groups)):
-        vectorizer = features()
+        vectorizer = features(variant)
         x_fit = vectorizer.fit_transform(train.iloc[fit_idx]["text"].astype(str))
         x_val = vectorizer.transform(train.iloc[val_idx]["text"].astype(str))
-        model = LinearSVC(C=2.0, class_weight="balanced")
+        model = LinearSVC(C=c_value, class_weight="balanced")
         model.fit(x_fit, train.iloc[fit_idx]["model"])
         pred = model.predict(x_val)
         score = balanced_accuracy_score(train.iloc[val_idx]["model"], pred)
         scores.append(float(score))
         print(f"fold={fold} balanced_accuracy={score:.6f}")
-    return {"fold_scores": scores, "mean_balanced_accuracy": float(np.mean(scores)), "std": float(np.std(scores))}
+    return {
+        "variant": variant,
+        "c": c_value,
+        "fold_scores": scores,
+        "mean_balanced_accuracy": float(np.mean(scores)),
+        "std": float(np.std(scores)),
+    }
 
 
-def fit_predict(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
-    vectorizer = features()
+def fit_predict(
+    train: pd.DataFrame,
+    test: pd.DataFrame,
+    variant: str = "char-only",
+    c_value: float = 0.25,
+) -> pd.DataFrame:
+    vectorizer = features(variant)
     x_train = vectorizer.fit_transform(train["text"].astype(str))
     x_test = vectorizer.transform(test["text"].astype(str))
-    model = LinearSVC(C=2.0, class_weight="balanced")
+    model = LinearSVC(C=c_value, class_weight="balanced")
     model.fit(x_train, train["model"])
     return pd.DataFrame({"id": test["id"].astype(str), "model": model.predict(x_test)})
 
@@ -118,6 +144,12 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--folds", type=int, default=5)
+    parser.add_argument(
+        "--variant",
+        choices=("balanced", "char-only", "char-heavy", "word-heavy"),
+        default="char-only",
+    )
+    parser.add_argument("--c", type=float, default=0.25)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
 
@@ -131,8 +163,10 @@ def main() -> None:
     else:
         train, test = pd.read_csv(data_dir / "train.csv"), pd.read_csv(data_dir / "test.csv")
     validate_frames(train, test)
-    metrics = grouped_cv(train, args.folds)
-    submission = fit_predict(train, test)
+    if args.c <= 0:
+        parser.error("--c must be positive")
+    metrics = grouped_cv(train, args.folds, args.variant, args.c)
+    submission = fit_predict(train, test, args.variant, args.c)
     validate_submission(submission, test)
     submission.to_parquet(output_dir / "submission.parquet", index=False)
     (output_dir / "validation_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
