@@ -27,3 +27,5 @@ Kaggle submission `59824145` used the promoted character-only `C=0.25` pipeline 
 ## Stylometric experiment
 
 The style block measures normalized length, word length, lexical diversity, sentence length, casing, digits, punctuation, lightweight markdown markers, and first-person pronoun rates. An initial unnormalized attempt was stopped after a solver convergence warning and is not treated as a result. The normalized version converged without warnings and scored **0.324087 ± 0.012725**.
+
+Kaggle notebook version 4 completed successfully and was submitted as reference `59824898`. Its hidden rerun is pending.
