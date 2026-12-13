@@ -28,7 +28,23 @@
 - **Offline execution:** use only packages available in Kaggle or contained in the notebook; this baseline needs no downloads.
 - **Submission integrity:** assert unique IDs, exact row coverage, no nulls, and only the 18 official labels before writing Parquet.
 
-## Current blocker
+## Measured baseline
 
-This machine has no Kaggle token and the competition rules have not been accepted through the local API. The implementation can be tested synthetically, but official cross-validation and a submission require authenticated competition data access.
+Kaggle authentication and competition access were verified on 2026-12-13. The first official-data run completed with these prompt-grouped balanced-accuracy scores:
+
+| Fold | Score |
+|---:|---:|
+| 0 | 0.309387 |
+| 1 | 0.320370 |
+| 2 | 0.279630 |
+| 3 | 0.307407 |
+| 4 | 0.296296 |
+| **Mean** | **0.302618** |
+| Standard deviation | 0.013801 |
+
+The run wrote a valid three-row `submission.parquet` for the interactive test stub. Kaggle must rerun the notebook against the approximately 4,000-row hidden test set for a leaderboard score.
+
+## Next experiment
+
+Keep the grouped folds and submission checks fixed. Measure character-only and weighted character/word variants before adding external data or a larger pretrained encoder. Record every experiment, including regressions.
 

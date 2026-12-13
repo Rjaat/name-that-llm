@@ -39,5 +39,7 @@ On Kaggle, upload `run_baseline.py` as a notebook script or copy it into a noteb
 
 - Competition requirements audited on 2026-12-13.
 - Baseline implementation and synthetic end-to-end test complete.
-- Official-data validation and Kaggle submission remain blocked until the account accepts the rules and Kaggle data access is available.
+- Kaggle authentication, rule acceptance, and official data access verified.
+- Official five-fold prompt-grouped CV: **0.302618 mean balanced accuracy** (`0.013801` standard deviation).
+- The local test file contains only three example rows; Kaggle reruns the submitted notebook against the hidden test set. Notebook publication and submission remain.
 
