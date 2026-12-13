@@ -57,3 +57,9 @@ Kaggle notebook version 1 completed on 540 held-out passages. RoBERTa scored **0
 ## Public-pool Kaggle submission
 
 The [offline CPU notebook](https://www.kaggle.com/code/meraaz/name-that-llm-public-pool) completed with the same public-pool checksum and sample counts as the local experiment. The exported Parquet passed schema, ID coverage, and label checks on the three Kaggle preview rows. Notebook version 1 scored **0.350** on the public leaderboard as submission `59826061`, up **0.024** from the official-data-only character-and-style submission. The private score remains hidden.
+
+## Target: 0.70 public
+
+[Alex Chilton's 0.702 reference](https://www.kaggle.com/code/alexchilton/name-that-llm-0-702-all-public-what-failed) and the [Lightningv08 0.734 reference](https://www.kaggle.com/code/lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs) are upstream leaderboard results. The pulled manifests require dozens of inputs across datasets, model versions, and notebook outputs. The larger recipe combines Qwen checkpoints with sibling-specific classifiers. A reproduction would need to verify the version, availability, and training provenance of its attachments.
+
+The [first checkpoint experiment](https://www.kaggle.com/code/meraaz/name-that-llm-public-encoder-ensemble) averages ModernBERT and DeBERTa probabilities using [Nuri Dudak's Apache-2.0 encoder release](https://www.kaggle.com/datasets/nuridudak/ntl-two-stage-encoders). Both checkpoints declare the competition's exact 18 labels. The script uses their native Transformers architectures, safetensors, and one public Kaggle attachment. This experiment isolates the value of pretrained attribution checkpoints. The official training file supplies the label vocabulary, so the code does not report an in-sample accuracy as validation.
