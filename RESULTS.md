@@ -66,4 +66,6 @@ The [first checkpoint experiment](https://www.kaggle.com/code/meraaz/name-that-l
 
 For the next ensemble component, the [Nishant Dahal two-stage LoRA release](https://www.kaggle.com/datasets/nishantdahal/ntl-two-stage-lora) is accessible and declares CC BY-SA 4.0. Its Qwen3-8B metadata specifies a 24-layer trunk, eight layer taps, and a separate trained classification head. Use the matching head, label order, and layer aggregation when reproducing it.
 
-The encoder ensemble completed offline inference on the three preview rows and passed Parquet validation. Notebook version 1 was accepted as submission `59826302`.
+The encoder ensemble passed offline preview validation and scored **0.575 public** as submission `59826302`, up **0.225** from the public-pool model. Version 1 produced the score. Version 2 makes the same code publicly visible.
+
+The [Qwen blend](https://www.kaggle.com/code/meraaz/name-that-llm-qwen-encoder-blend) uses 60% Qwen3-8B and 20% each ModernBERT and DeBERTa. These are initial weights for the benchmark. It pairs [Nishant Dahal’s adapter and readout](https://www.kaggle.com/datasets/nishantdahal/ntl-two-stage-lora) with the public Qwen3-8B base on Kaggle. The [Sanjay K. inference reference](https://github.com/SSanjay0614/Name-That-LLM-Kaggle/tree/main/kernel_v1) documents the layer normalization, masked pooling, and plain classification head used by this checkpoint family. Build the notebook with `python build_qwen_notebook.py`.

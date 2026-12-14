@@ -9,4 +9,5 @@ outputs/
 .jupyter-data/
 kaggle-encoder/encoder.ipynb
 kaggle-pool/public-pool.ipynb
+kaggle-qwen/qwen-blend.ipynb
 
