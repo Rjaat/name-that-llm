@@ -65,6 +65,7 @@ def qwen_probabilities(mount, passages, labels):
                            if key.startswith("norms.")})
     columns = [names.index(label) for label in labels]
     probabilities = np.empty((len(ids), len(labels)), dtype=np.float32)
+    projections = np.empty_like(probabilities)
     for start in range(0, len(ids), 8):
         rows = order[start:start + 8]
         batch = tokenizer.pad({"input_ids": [ids[i] for i in rows]}, return_tensors="pt").to("cuda")
@@ -75,10 +76,15 @@ def qwen_probabilities(mount, passages, labels):
         pooled = torch.cat([norm((hidden[layer].float() * mask).sum(dim=1) / count)
                             for layer, norm in zip(layers, norms)], dim=1)
         logits = nn.functional.linear(pooled, head["plain.weight"].float(), head["plain.bias"].float())
+        projected = nn.functional.linear(pooled, head["centered.weight"].float())
+        projections[rows] = projected.cpu().numpy()[:, columns]
         probabilities[rows] = logits.softmax(dim=1).cpu().numpy()[:, columns]
         if start % 512 == 0:
             print(f"Qwen scored {start + len(rows)}/{len(ids)}", flush=True)
-    return probabilities
+    groups = topic_groups(passages)
+    print(f"Topic groups: {len(groups)}, passages: {sum(map(len, groups))}", flush=True)
+    bias = head["centered.bias"].float().cpu().numpy()[columns]
+    return blend_topics(probabilities, projections, bias, groups)
 
 
 def run_qwen_blend():

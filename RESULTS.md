@@ -92,3 +92,9 @@ Both specialists together improved three folds, tied one and hurt one. We chose 
 ### Qwen v2 leaderboard result
 
 The three-row preview passed submission validation. [Kaggle submission](https://www.kaggle.com/competitions/name-that-llm/submissions) `59843571` scored **0.577 public**, up 0.002 over the encoder pair. This measures the 60/20/20 blend. Qwen alone remains unmeasured.
+
+### Qwen v3 topic experiment
+
+The v2 plain head follows the [reference](https://github.com/SSanjay0614/Name-That-LLM-Kaggle/tree/main/kernel_v1) for the layer taps, EOS, first-token masking and layer normalization. The same adapter includes a centered head. Version 3 assigns it 30% of the Qwen vote for inferred topic groups of 2–18 passages. Other rows retain v2 scoring. Projecting before centering reduces memory. Add the bias after centering.
+
+Run `topic_groups(pd.read_csv("data/train.csv").text)` from the topic_groups module. At cosine threshold 0.15, 212 groups contained 1,246 passages. Of those, 1,242 belonged to groups with exactly one prompt ID. Thresholds 0.20 and 0.25 covered 512 and 194 passages respectively, all in single-prompt groups. This measures training-set grouping quality only. The 30% weight is experimental. No prompt IDs are used at inference.
