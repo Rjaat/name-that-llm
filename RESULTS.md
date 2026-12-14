@@ -58,7 +58,7 @@ Kaggle notebook version 1 completed on 540 held-out passages. RoBERTa scored **0
 
 The [offline CPU notebook](https://www.kaggle.com/code/meraaz/name-that-llm-public-pool) completed with the same public-pool checksum and sample counts as the local experiment. The exported Parquet passed schema, ID coverage, and label checks on the three Kaggle preview rows. Notebook version 1 scored **0.350** on the public leaderboard as submission `59826061`, up **0.024** from the official-data-only character-and-style submission. The private score remains hidden.
 
-## Target: 0.70 public
+## Milestone of 0.70 public
 
 [Alex Chilton's 0.702 reference](https://www.kaggle.com/code/alexchilton/name-that-llm-0-702-all-public-what-failed) and the [Lightningv08 0.734 reference](https://www.kaggle.com/code/lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs) are upstream leaderboard results. The pulled manifests require dozens of inputs across datasets, model versions, and notebook outputs. The larger recipe combines Qwen checkpoints with sibling-specific classifiers. A reproduction would need to verify the version, availability, and training provenance of its attachments.
 
@@ -69,3 +69,9 @@ For the next ensemble component, the [Nishant Dahal two-stage LoRA release](http
 The encoder ensemble passed offline preview validation and scored **0.575 public** as submission `59826302`, up **0.225** from the public-pool model. Version 1 produced the score. Version 2 makes the same code publicly visible.
 
 The [Qwen blend](https://www.kaggle.com/code/meraaz/name-that-llm-qwen-encoder-blend) uses 60% Qwen3-8B and 20% each ModernBERT and DeBERTa. These are initial weights for the benchmark. It pairs [Nishant Dahal’s adapter and readout](https://www.kaggle.com/datasets/nishantdahal/ntl-two-stage-lora) with the public Qwen3-8B base on Kaggle. The [Sanjay K. inference reference](https://github.com/SSanjay0614/Name-That-LLM-Kaggle/tree/main/kernel_v1) documents the layer normalization, masked pooling, and plain classification head used by this checkpoint family. Build the notebook with `python build_qwen_notebook.py`.
+
+## Top 10 goal
+
+On December 14 the [public leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard) showed 0.810 at rank ten. Our working benchmark is 0.830. The private standings will decide the final rank.
+
+Five prompt-grouped folds of the character-and-style baseline at C=0.25 produced 196 errors between the three Gemini Flash versions, including 91 between 3.7 and 3.8. The three GPT-5.6 variants accounted for another 132 mutual errors. The new top_confusions field counts both directions once per mistaken passage. Verify these patterns on independent predictions from stronger models before adding specialist classifiers. Public checkpoints may have trained on the official rows.

@@ -164,6 +164,11 @@ def grouped_cv(
         "mean_balanced_accuracy": float(np.mean(scores)),
         "std": float(np.std(scores)),
     }
+    from collections import Counter
+    errors = Counter(tuple(sorted((actual, predicted)))
+                     for actual, predicted in zip(train["model"], oof) if actual != predicted)
+    metrics["top_confusions"] = [dict(models=list(pair), errors=count)
+                                 for pair, count in errors.most_common(10)]
     if groups.nunique() >= 100:
         pairs = prompt_pair_scores(train, oof)
         metrics.update(prompt_pair_scores=pairs, prompt_pair_mean=float(np.mean(pairs)))
