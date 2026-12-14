@@ -75,3 +75,16 @@ The [Qwen blend](https://www.kaggle.com/code/meraaz/name-that-llm-qwen-encoder-b
 On December 14 the [public leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard) showed 0.810 at rank ten. Our working benchmark is 0.830. The private standings will decide the final rank.
 
 Five prompt-grouped folds of the character-and-style baseline at C=0.25 produced 196 errors between the three Gemini Flash versions, including 91 between 3.7 and 3.8. The three GPT-5.6 variants accounted for another 132 mutual errors. The new top_confusions field counts both directions once per mistaken passage. Verify these patterns on independent predictions from stronger models before adding specialist classifiers. Public checkpoints may have trained on the official rows.
+
+### Family specialists, December 14
+
+Run `python run_specialists.py` from the project root. Each fold fits character and style features on training prompts only. When the baseline predicts one of three Gemini Flash or GPT-5.6 variants, a separate three-class linear SVM can revise the choice within that family.
+
+| Variant | Mean balanced accuracy | Errors fixed | Correct answers lost |
+| --- | ---: | ---: | ---: |
+| Baseline | 0.324087 | 0 | 0 |
+| Flash | 0.325568 | 33 | 29 |
+| GPT | 0.326679 | 16 | 9 |
+| Both | 0.328161 | 49 | 38 |
+
+Both specialists together improved three folds, tied one and hurt one. We chose families after inspecting errors on these same folds, so the gain is exploratory. Keep this out of the encoder submission pending independent validation.
