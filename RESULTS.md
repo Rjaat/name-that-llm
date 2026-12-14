@@ -88,3 +88,7 @@ Run `python run_specialists.py` from the project root. Each fold fits character 
 | Both | 0.328161 | 49 | 38 |
 
 Both specialists together improved three folds, tied one and hurt one. We chose families after inspecting errors on these same folds, so the gain is exploratory. Keep this out of the encoder submission pending independent validation.
+
+### Qwen v2 leaderboard result
+
+The three-row preview passed submission validation. [Kaggle submission](https://www.kaggle.com/competitions/name-that-llm/submissions) `59843571` scored **0.577 public**, up 0.002 over the encoder pair. This measures the 60/20/20 blend. Qwen alone remains unmeasured.
