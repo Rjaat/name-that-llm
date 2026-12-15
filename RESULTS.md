@@ -100,3 +100,20 @@ The v2 plain head follows the [reference](https://github.com/SSanjay0614/Name-Th
 Run `topic_groups(pd.read_csv("data/train.csv").text)` from the topic_groups module. At cosine threshold 0.15, 212 groups contained 1,246 passages. Of those, 1,242 belonged to groups with exactly one prompt ID. Thresholds 0.20 and 0.25 covered 512 and 194 passages respectively, all in single-prompt groups. This measures training-set grouping quality only. The 30% weight is experimental. No prompt IDs are used at inference.
 
 On December 15, version 3 passed preview validation. None of the three preview rows formed a topic group, so the preview exercised only the fallback path. Kaggle accepted [submission](https://www.kaggle.com/competitions/name-that-llm/submissions) `59896913` for scoring. The comparison baseline is 0.577.
+
+Version 3 scored **0.585 public**, up 0.008 from v2.
+
+### Qwen v4 topic coverage
+
+Version 4 uses unigram TF-IDF and average-linkage clustering at cosine distance 0.88. A single high-similarity pair can join two components in v3. Average linkage considers all cross-group pairs. Model weights are unchanged.
+
+Run `python audit_topics.py` to reproduce these training diagnostics. The last column counts rows whose entire inferred group shares one prompt.
+
+| Responses sampled per prompt | Rows | Grouped | In single-prompt groups |
+| --- | ---: | ---: | ---: |
+| All | 2699 | 2583 | 2578 |
+| 2 | 300 | 261 | 242 |
+| 4 | 600 | 566 | 543 |
+| 8 | 1200 | 1164 | 1135 |
+
+The threshold was selected on training data. Mixed groups are more common in the two-response sample, and the hidden prompt mix is unknown. These diagnostics cannot establish a leaderboard gain.
