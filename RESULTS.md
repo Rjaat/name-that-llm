@@ -129,3 +129,5 @@ The next preview exports per-model probabilities and IDs as component_probabilit
 Launched a separate public notebook at https://www.kaggle.com/code/meraaz/name-that-llm-qwen14-benchmark using Nishant Dahal's CC-BY-SA-4.0 two-stage LoRA dataset and Qwen3-14B base. Attribution and dataset license remain attached through the Kaggle input. The metadata specifies 27 trunk layers and eight taps ending at layer 27.
 
 The generator preserves 60/20/20 blend weights and v4 topic grouping. It uses automatic placement across two T4 GPUs with a 13GiB per-device weight budget, batches of four and pooling on GPU zero. Preview output and peak memory remain unverified. Build with python build_qwen14_notebook.py. Notebook cells passed Python compilation. This is an experiment, with no score claim.
+
+Qwen14B version 2 passed three-row preview output validation and was submitted as 59928238. Compare against the 0.587 control. No hidden-test score was available at submission time.
