@@ -13,6 +13,7 @@ qwen = qwen.replace('hidden[layer].float()', 'hidden[layer].to("cuda:0").float()
 notebook = nbformat.v4.new_notebook(cells=[
     nbformat.v4.new_code_cell(source, id=f"q14-{i}")
     for i, source in enumerate([encoders, (ROOT / "topic_groups.py").read_text(), qwen, "run_qwen_blend()"])])
+notebook.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
 nbformat.validate(notebook)
 nbformat.write(notebook, ROOT / "kaggle-qwen14/inference.ipynb")
 metadata = json.loads((ROOT / "kaggle-qwen/kernel-metadata.json").read_text())
