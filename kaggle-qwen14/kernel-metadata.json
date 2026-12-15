@@ -1,0 +1,22 @@
+{
+  "id": "meraaz/name-that-llm-qwen14-benchmark",
+  "title": "Name That LLM Qwen14 Benchmark",
+  "code_file": "inference.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "dataset_sources": [
+    "nuridudak/ntl-two-stage-encoders",
+    "nishantdahal/ntl-two-stage-lora"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/14b-base/1"
+  ],
+  "kernel_sources": []
+}
