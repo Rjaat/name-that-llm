@@ -117,3 +117,5 @@ Run `python audit_topics.py` to reproduce these training diagnostics. The last c
 | 8 | 1200 | 1164 | 1135 |
 
 The threshold was selected on training data. Mixed groups are more common in the two-response sample, and the hidden prompt mix is unknown. These diagnostics cannot establish a leaderboard gain.
+
+On December 15 Kaggle accepted v4 as submission 59925472. Compare against v3 at 0.585.
