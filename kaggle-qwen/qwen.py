@@ -99,13 +99,17 @@ def run_qwen_blend():
         raise ValueError("Unexpected competition rows")
     passages = test.text.tolist()
     scores = qwen_probabilities(mount, passages, labels)
+    components = {"qwen": scores.copy()}
     gc.collect()
     torch.cuda.empty_cache()
     scores *= 0.60
     for name in CHECKPOINTS:
-        scores += 0.20 * checkpoint_probabilities(encoders / name, passages, labels)
+        components[name] = checkpoint_probabilities(encoders / name, passages, labels)
+        scores += 0.20 * components[name]
         gc.collect()
         torch.cuda.empty_cache()
+    np.savez_compressed(OUTPUT.parent / "component_probabilities.npz",
+                        ids=test.id.to_numpy(dtype=str), labels=np.asarray(labels), **components)
     if not np.isfinite(scores).all():
         raise ValueError("The ensemble produced non-finite probabilities")
     pd.DataFrame({"id": test.id, "model": np.asarray(labels)[scores.argmax(axis=1)]}).to_parquet(

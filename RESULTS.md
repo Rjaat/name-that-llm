@@ -119,3 +119,7 @@ Run `python audit_topics.py` to reproduce these training diagnostics. The last c
 The threshold was selected on training data. Mixed groups are more common in the two-response sample, and the hidden prompt mix is unknown. These diagnostics cannot establish a leaderboard gain.
 
 On December 15 Kaggle accepted v4 as submission 59925472. Compare against v3 at 0.585.
+
+Version 4 scored **0.587 public** as submission 59925472, up 0.002 over v3. On December 15 tenth place scored 0.813.
+
+The next preview exports per-model probabilities and IDs as component_probabilities.npz. This preserves the current prediction blend and enables offline weight comparisons. Kaggle preview data has only three rows. Hidden evaluation outputs may not be downloadable, so this export alone does not provide held-out validation.
