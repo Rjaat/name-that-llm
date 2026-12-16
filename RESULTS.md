@@ -131,3 +131,5 @@ Launched a separate public notebook at https://www.kaggle.com/code/meraaz/name-t
 The generator preserves 60/20/20 blend weights and v4 topic grouping. It uses automatic placement across two T4 GPUs with a 13GiB per-device weight budget, batches of four and pooling on GPU zero. Preview output and peak memory remain unverified. Build with python build_qwen14_notebook.py. Notebook cells passed Python compilation. This is an experiment, with no score claim.
 
 Qwen14B version 2 passed three-row preview output validation and was submitted as 59928238. Compare against the 0.587 control. No hidden-test score was available at submission time.
+
+Qwen14B submission 59928238 scored **0.605 public**, up 0.018 over the 8B v4 blend. This is the current best.
