@@ -112,8 +112,8 @@ nbformat.write(notebook, out_dir / "inference.ipynb")
 
 metadata = json.loads((ROOT / "kaggle-qwen" / "kernel-metadata.json").read_text())
 metadata.update(
-    id="meraaz/name-that-llm-qwen14-mine",
-    title="Name That LLM Qwen14 + Local Encoder Merge",
+    id="meraaz/name-that-llm-qwen14-local-merge",
+    title="Name That LLM Qwen14 Local Merge",
     code_file="inference.ipynb",
     dataset_sources=["nuridudak/ntl-two-stage-encoders", "nishantdahal/ntl-two-stage-lora",
                      "meraaz/ntl-deberta-folds"],

@@ -1,6 +1,6 @@
 {
   "id": "meraaz/name-that-llm-my-encoder-blend",
-  "title": "Name That LLM — Local DeBERTa Ensemble + TF-IDF Blend",
+  "title": "Name That LLM My Encoder Blend",
   "code_file": "inference.py",
   "language": "python",
   "kernel_type": "script",

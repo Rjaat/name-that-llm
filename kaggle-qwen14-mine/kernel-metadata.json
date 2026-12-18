@@ -1,6 +1,6 @@
 {
-  "id": "meraaz/name-that-llm-qwen14-mine",
-  "title": "Name That LLM Qwen14 + Local Encoder Merge",
+  "id": "meraaz/name-that-llm-qwen14-local-merge",
+  "title": "Name That LLM Qwen14 Local Merge",
   "code_file": "inference.ipynb",
   "language": "python",
   "kernel_type": "notebook",
