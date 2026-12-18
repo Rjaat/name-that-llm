@@ -27,8 +27,11 @@ mine = (ROOT / "kaggle-myencoder" / "inference.py").read_text().split('if __name
 for old, new in [
     ("def checkpoint_probabilities(", "def my_checkpoint_probabilities("),
     ("checkpoint_probabilities(f, passages, labels)", "my_checkpoint_probabilities(f, passages, labels)"),
+    # order-safe: prefix the call-site pattern so the def rename can never
+    # cascade into it (previous "def load_model(" + "load_model(path)" pair
+    # produced "def my_my_load_model" because str.replace hits both lines)
+    ("model = load_model(path)", "model = my_load_model(path)"),
     ("def load_model(", "def my_load_model("),
-    ("load_model(path)", "my_load_model(path)"),
     ("def find_dataset_root()", "def my_find_dataset_root()"),
     ("def run_probabilities(", "def my_run_probabilities("),
     ("def tfidf_probabilities(", "def my_tfidf_probabilities("),
