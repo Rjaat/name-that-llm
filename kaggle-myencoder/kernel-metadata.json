@@ -1,0 +1,12 @@
+{
+  "id": "meraaz/name-that-llm-my-encoder-blend",
+  "title": "Name That LLM — Local DeBERTa Ensemble + TF-IDF Blend",
+  "code_file": "inference.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "competition_sources": ["name-that-llm"],
+  "dataset_sources": ["meraaz/ntl-deberta-folds"]
+}
