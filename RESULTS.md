@@ -133,3 +133,7 @@ The generator preserves 60/20/20 blend weights and v4 topic grouping. It uses au
 Qwen14B version 2 passed three-row preview output validation and was submitted as 59928238. Compare against the 0.587 control. No hidden-test score was available at submission time.
 
 Qwen14B submission 59928238 scored **0.605 public**, up 0.018 over the 8B v4 blend. This is the current best.
+
+## December 19 review of December 18 submissions
+
+Kaggle marked both runs complete. Submission 60048163 (local DeBERTa folds and TF-IDF) scored 0.404. Submission 60056365 (Qwen14B, ModernBERT, DeBERTa and 15% local ensemble) scored 0.601. Keep submission 59928238 at 0.605 as the public benchmark. The comparison changed several weights, so it cannot isolate the local encoder's effect.
